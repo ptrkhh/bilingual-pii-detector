@@ -1,0 +1,18 @@
+{
+  "bundle_sha256": "02405aaca0c62c3a51e51bca85b2f1b2932fa1149c57addb807d49dfcb016b08",
+  "files": [
+    "config.json",
+    "model.safetensors",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.txt",
+    "thresholds.json",
+    "labels.json",
+    "bundle_manifest.json"
+  ],
+  "model": "artifacts/model",
+  "network": "not used; local_files_only=true",
+  "ok": true,
+  "parameter_count": 177274383,
+  "torch_version": "2.13.0+cu130"
+}

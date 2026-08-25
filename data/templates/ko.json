@@ -1,0 +1,22 @@
+[
+  {"family":"ko_support_ticket_v1","density":1,"pattern":"지원 티켓 담당자는 {PER}입니다."},
+  {"family":"ko_delivery_v1","density":2,"pattern":"{PER}님에게 주민번호 {RRN}을 안내하세요."},
+  {"family":"ko_billing_v1","density":3,"pattern":"{ORG} 청구서는 {EMAIL}과 {ADDRESS}로 보냅니다."},
+  {"family":"ko_kyc_v1","density":4,"pattern":"본인 확인 기록: {PER}, 주민번호 {RRN}, 전화 {PHONE}, 카드 {CARD}."},
+  {"family":"ko_hr_v1","density":1,"pattern":"회의 참석자는 {PER}입니다."},
+  {"family":"ko_meeting_v1","density":2,"pattern":"{ORG}에서 {PER}님에게 계약서를 보냈습니다."},
+  {"family":"ko_crm_v1","density":3,"pattern":"배송지 담당 {PER}, 전화 {PHONE}, 주소 {ADDRESS}."},
+  {"family":"ko_signature_v1","density":4,"pattern":"CRM 고객사 {ORG}, 담당자 {PER}, 이메일 {EMAIL}, 전화 {PHONE}."},
+  {"family":"ko_reservation_v1","density":1,"pattern":"예약 연락처는 {EMAIL}입니다."},
+  {"family":"ko_refund_v1","density":2,"pattern":"{PER}님이 환불을 요청했고 카드는 {CARD}입니다."},
+  {"family":"ko_directory_v1","density":3,"pattern":"주소록에는 {ORG}, {ADDRESS}, {PHONE}이 있습니다."},
+  {"family":"ko_complaint_v1","density":4,"pattern":"{PER}님의 민원: {EMAIL}, {PHONE}, {ADDRESS}."},
+  {"family":"ko_chat_v1","density":1,"pattern":"청구 담당자는 {PER}입니다."},
+  {"family":"ko_event_v1","density":2,"pattern":"행사 등록: {PER}, {EMAIL}."},
+  {"family":"ko_contract_v1","density":3,"pattern":"인사 기록에 {ORG}, {RRN}, {PHONE}이 있습니다."},
+  {"family":"ko_invoice_v1","density":4,"pattern":"{ORG} 청구서 {CARD}, 이메일 {EMAIL}, 주소 {ADDRESS}."},
+  {"family":"ko_free_chat_v1","density":1,"pattern":"채팅 참여자는 {PER}입니다."},
+  {"family":"ko_identity_v1","density":2,"pattern":"본인 확인 담당 {PER}, 식별번호 {RRN}."},
+  {"family":"ko_notes_v1","density":3,"pattern":"{ORG}의 {PER}님과 {ADDRESS}에서 회의합니다."},
+  {"family":"ko_callback_v1","density":4,"pattern":"상담 전화: {PER}, {PHONE}, {EMAIL}, {CARD}."}
+]

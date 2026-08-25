@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bilingual-pii-detector"
+version = "0.1.0"
+description = "Offline bilingual English/Korean PII span detector"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "accelerate>=1.6,<2",
+  "faker>=37,<38",
+  "numpy>=2,<3",
+  "safetensors>=0.5,<1",
+  "tokenizers>=0.21,<1",
+  "torch>=2.6,<3",
+  "transformers>=4.50,<5",
+]
+
+[project.scripts]
+bilingual-pii = "bilingual_pii.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

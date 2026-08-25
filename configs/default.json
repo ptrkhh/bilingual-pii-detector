@@ -1,0 +1,44 @@
+{
+  "model": {
+    "name": "google-bert/bert-base-multilingual-cased",
+    "revision": "3f076fdb1ab68d5b2880cb87a0886f315b8146f8",
+    "labels": [
+      "O",
+      "B-PER", "I-PER",
+      "B-RRN", "I-RRN",
+      "B-PHONE", "I-PHONE",
+      "B-EMAIL", "I-EMAIL",
+      "B-ADDRESS", "I-ADDRESS",
+      "B-CARD", "I-CARD",
+      "B-ORG", "I-ORG"
+    ]
+  },
+  "data": {
+    "seed": 20260820,
+    "processed_dir": "data/processed",
+    "template_dir": "data/templates",
+    "train_counts": {"en": 24000, "ko": 24000, "mixed": 24000},
+    "validation_counts": {"en": 3000, "ko": 3000, "mixed": 3000},
+    "test_counts": {"en": 3000, "ko": 3000, "mixed": 3000}
+  },
+  "tokenizer": {"max_length": 256, "stride": 64},
+  "training": {
+    "seeds": [17, 29, 43],
+    "learning_rate": 0.00003,
+    "epochs": 4,
+    "physical_batch_size": 2,
+    "gradient_accumulation_steps": 16,
+    "eval_batch_size": 32,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "gradient_clip_norm": 1.0,
+    "selection_metric": "validation_exact_span_macro_f1",
+    "early_stopping_patience": 2,
+    "fp16": true,
+    "gradient_checkpointing": true,
+    "device": "cuda",
+    "allow_cpu_training": false
+  },
+  "artifacts_dir": "artifacts",
+  "reports_dir": "reports"
+}

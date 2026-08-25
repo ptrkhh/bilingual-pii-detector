@@ -1,0 +1,22 @@
+{
+  "device": "cpu",
+  "language": "mixed",
+  "latency_ms": 2022.2042659879662,
+  "network": "not used; local_files_only=true",
+  "redacted_text": "Please email [PER] at [EMAIL].",
+  "spans": [
+    {
+      "end": 16,
+      "start": 13,
+      "text": "김민준",
+      "type": "PER"
+    },
+    {
+      "end": 38,
+      "start": 20,
+      "text": "minjun@example.com",
+      "type": "EMAIL"
+    }
+  ],
+  "text": "Please email 김민준 at minjun@example.com."
+}

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bilingual-pii-detector - Fresh Computer Setup Guide</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { max-width: 960px; margin: 2rem auto; padding: 0 1rem;
+      font: 16px/1.55 system-ui, sans-serif; }
+    h1, h2 { line-height: 1.2; }
+    pre { overflow-x: auto; padding: 1rem; border-radius: 8px;
+      background: #20252b; color: #f4f4f4; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #8886; padding: .5rem; text-align: left; }
+    .note { border-left: 4px solid #3b82f6; padding: .7rem 1rem;
+      background: #3b82f61a; }
+    .ok { color: #16803c; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>bilingual-pii-detector: fresh-computer setup</h1>
+  <p>
+    This guide rebuilds the bilingual English/Korean/code-switched PII model
+    from a new Linux or WSL2 Ubuntu computer. All commands run from the
+    repository root.
+  </p>
+
+  <p class="note">
+    Training requires an NVIDIA GPU. The approved target is an RTX 3060 with
+    6 GB VRAM. CPU training is intentionally disabled; CPU is used only for
+    the final offline inference proof.
+  </p>
+
+  <h2>1. What we built</h2>
+  <ul>
+    <li>Exact NFC-normalized, end-exclusive Unicode spans.</li>
+    <li>Seven types: PER, RRN, PHONE, EMAIL, ADDRESS, CARD, ORG.</li>
+    <li>Full 15-label BIO token classifier with 256-token windows and stride 64.</li>
+    <li>90,000 deterministic synthetic rows: 72,000 train, 9,000 validation,
+      and 9,000 test.</li>
+    <li>English, Korean, and mixed-language data with template/value-pool
+      isolation between splits.</li>
+    <li>Hybrid model plus validated structured rules for RRN, phone, email,
+      and card values.</li>
+    <li>Validation-only threshold calibration using F2 with a 0.90 precision
+      floor, followed by right-to-left redaction.</li>
+  </ul>
+
+  <h2>2. Known-good result</h2>
+  <table>
+    <tr><th>Item</th><th>Value</th></tr>
+    <tr><td>Base model</td><td><code>google-bert/bert-base-multilingual-cased</code></td></tr>
+    <tr><td>Revision</td><td><code>3f076fdb1ab68d5b2880cb87a0886f315b8146f8</code></td></tr>
+    <tr><td>Selected checkpoint</td><td>Seed 17, epoch 4</td></tr>
+    <tr><td>Validation macro-F1</td><td>1.0000000000</td></tr>
+    <tr><td>Held-out hybrid exact-span F1</td><td>0.9997155</td></tr>
+    <tr><td>Held-out precision / recall</td><td>0.9996586 / 0.9997724</td></tr>
+    <tr><td>Tagger-only F1</td><td>0.9780332</td></tr>
+    <tr><td>Rules-only F1</td><td>0.5160882 (precision 1.0)</td></tr>
+    <tr><td>Tests</td><td>62 passed</td></tr>
+  </table>
+  <p>
+    Read the held-out figure as a floor on this corpus rather than a capability
+    estimate. Validation macro-F1 reaches exactly 1.0 and every calibrated
+    threshold lands on the grid minimum, so the benchmark is saturated. The
+    <code>README.md</code> section &ldquo;How much this number means&rdquo;
+    records the out-of-template failures that this score cannot show.
+  </p>
+
+  <h2>3. Computer requirements</h2>
+  <ul>
+    <li>Linux or WSL2 Ubuntu with Bash.</li>
+    <li>NVIDIA driver with a working <code>nvidia-smi</code>.</li>
+    <li>RTX 3060 or better; 6 GB VRAM is the tested minimum.</li>
+    <li>At least 20 GB free disk space for the environment, model cache,
+      checkpoints, and reports. More is safer.</li>
+    <li>Internet access for the first dependency/model download. Later local
+      inference can run offline.</li>
+  </ul>
+
+  <p>
+    For WSL2, install the NVIDIA driver on Windows and confirm GPU access from
+    Ubuntu. Do not install a separate Linux display driver inside WSL2 unless
+    your platform instructions specifically require it.
+  </p>
+
+  <h2>4. Install <code>uv</code></h2>
+  <p>On Linux or WSL2 Ubuntu:</p>
+  <pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh
+source ~/.local/bin/env
+uv --version</code></pre>
+
+  <p>
+    If <code>uv</code> is already installed, only the version check is needed.
+    The repository lockfile is <code>uv.lock</code>; it is the source of truth
+    for the Python environment.
+  </p>
+
+  <h2>5. Copy or clone the project</h2>
+  <p>Clone the repository:</p>
+  <pre><code>git clone git@github.com:ptrkhh/bilingual-pii-detector.git
+cd bilingual-pii-detector</code></pre>
+
+  <p>
+    If the project is delivered as an archive instead, extract it and enter
+    its root directory. Confirm these files exist:
+    <code>pyproject.toml</code>, <code>uv.lock</code>,
+    <code>configs/default.json</code>, and
+    <code>scripts/run_all.sh</code>.
+  </p>
+
+  <h2>6. Create the environment</h2>
+  <pre><code>uv python install 3.11
+uv sync --frozen</code></pre>
+
+  <p>
+    This creates <code>.venv/</code> and installs the locked CUDA-enabled
+    PyTorch stack. Use <code>uv sync</code> without <code>--frozen</code> only
+    when deliberately updating the lockfile.
+  </p>
+
+  <h2>7. Verify GPU and Python</h2>
+  <pre><code>nvidia-smi
+.venv/bin/python -c 'import torch, transformers; print("torch", torch.__version__); print("transformers", transformers.__version__); print("cuda", torch.cuda.is_available()); print("device", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "none")'</code></pre>
+
+  <p>Expected key output:</p>
+  <pre><code>cuda True
+device NVIDIA GeForce RTX 3060 Laptop GPU</code></pre>
+
+  <p>Run the fast software test gate:</p>
+  <pre><code>uv run pytest tests -q</code></pre>
+  <p class="ok">Expected: 62 passed.</p>
+
+  <h2>8. First model download</h2>
+  <p>
+    The first training or inference command downloads the exact model revision
+    from Hugging Face. Make sure offline flags are not inherited from another
+    shell during this first run:
+  </p>
+  <pre><code>unset HF_HUB_OFFLINE TRANSFORMERS_OFFLINE</code></pre>
+
+  <p>
+    The model cache may live outside the project. Do not copy a cache from a
+    different model revision and assume it is equivalent; the revision in
+    <code>configs/default.json</code> must remain pinned.
+  </p>
+
+  <h2>9. Reproduce the complete run</h2>
+  <pre><code>PII_DEVICE=cuda PII_OUTPUT_DIR="$PWD" bash scripts/run_all.sh</code></pre>
+
+  <p>The runner performs these steps:</p>
+  <ol>
+    <li>Generate the deterministic train/validation/test JSONL files.</li>
+    <li>Validate schema, offsets, counts, split isolation, and hashes.</li>
+    <li>Write the 90-record audit export.</li>
+    <li>Train seeds 17, 29, and 43 on CUDA.</li>
+    <li>Calibrate thresholds on validation only.</li>
+    <li>Build the local model bundle.</li>
+    <li>Evaluate the held-out test split and write JSON/Markdown metrics.</li>
+    <li>Run CPU inference with Hugging Face offline flags.</li>
+    <li>Verify bundle files, hashes, model loading, and offline status.</li>
+  </ol>
+
+  <p>
+    On the tested RTX 3060, the three seeds took approximately 1.9 hours,
+    2.5 hours, and 1.9 hours respectively. Plan for roughly 6–8 hours total;
+    hardware, filesystem, driver, and thermal conditions change this.
+  </p>
+
+  <h2>10. Run the stages manually</h2>
+  <p>Use this when debugging or when the one-command runner is not desired:</p>
+  <pre><code>uv run python -m bilingual_pii.cli generate --config configs/default.json
+uv run python -m bilingual_pii.cli validate --config configs/default.json
+uv run python -m bilingual_pii.cli audit --config configs/default.json
+
+for seed in 17 29 43; do
+  uv run python -m bilingual_pii.cli train --config configs/default.json --seed "$seed"
+done
+
+uv run python -m bilingual_pii.cli calibrate --config configs/default.json \
+  --split validation --device cuda --output artifacts/thresholds.json
+uv run python -m bilingual_pii.cli bundle --config configs/default.json \
+  --thresholds artifacts/thresholds.json --output artifacts/model
+uv run python -m bilingual_pii.cli evaluate --config configs/default.json \
+  --split test --device cuda --model artifacts/model \
+  --thresholds artifacts/thresholds.json --output reports/metrics.json
+uv run python -m bilingual_pii.cli verify-artifact --model artifacts/model</code></pre>
+
+  <h2>11. Prove offline CPU inference</h2>
+  <pre><code>HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+  uv run python -m bilingual_pii.cli predict \
+  --model artifacts/model \
+  --device cpu \
+  --text "Please email 김민준 at minjun@example.com."</code></pre>
+
+  <p>Expected properties:</p>
+  <ul>
+    <li><code>device</code> is <code>cpu</code>.</li>
+    <li><code>network</code> is <code>not used; local_files_only=true</code>.</li>
+    <li>The output contains a Korean <code>PER</code> span and an
+      <code>EMAIL</code> span.</li>
+    <li>The redacted text contains <code>[PER]</code> and <code>[EMAIL]</code>.</li>
+  </ul>
+
+  <h2>12. Expected files and hashes</h2>
+  <pre><code>data/processed/train.jsonl
+data/processed/validation.jsonl
+data/processed/test.jsonl
+artifacts/thresholds.json
+artifacts/model/model.safetensors
+artifacts/model/tokenizer.json
+artifacts/model/bundle_manifest.json
+reports/data_audit.jsonl
+reports/metrics.json
+reports/metrics.md
+reports/offline_prediction.json
+reports/run.log</code></pre>
+
+  <table>
+    <tr><th>File</th><th>Expected SHA-256</th></tr>
+    <tr><td>train.jsonl</td><td><code>7d1a697826eea0e40c4ef2ce022eaacbb16812a8acd8be18e079d65aab91f7cb</code></td></tr>
+    <tr><td>validation.jsonl</td><td><code>b476094a93a0c947ccb07538cf319f83f74c8f4f3234af01cc83b5ce22e091fc</code></td></tr>
+    <tr><td>test.jsonl</td><td><code>04e713b516ebd95ab7081cd720f265cecde392901f040b4c830ba46ed692fa93</code></td></tr>
+    <tr><td>bundle</td><td><code>02405aaca0c62c3a51e51bca85b2f1b2932fa1149c57addb807d49dfcb016b08</code></td></tr>
+  </table>
+
+  <h2>13. Interruptions and reruns</h2>
+  <p>
+    Keep <code>artifacts/runs/</code>. A completed seed manifest is
+    reused by the runner, so rerunning after the full seed finished does not
+    retrain it. If a seed was interrupted before its completed manifest was
+    written, that seed may restart. Do not delete the selected checkpoint
+    before calibration or bundling.
+  </p>
+
+  <h2>14. Troubleshooting</h2>
+  <table>
+    <tr><th>Symptom</th><th>Action</th></tr>
+    <tr><td><code>torch.cuda.is_available() == False</code></td>
+      <td>Run <code>nvidia-smi</code>, fix the host/WSL2 NVIDIA driver, then
+        recreate or resync <code>.venv/</code>.</td></tr>
+    <tr><td>CPU training error</td>
+      <td>Expected by design. Use an RTX 3060-class GPU; CPU is only for the
+        final offline prediction.</td></tr>
+    <tr><td>CUDA out of memory</td>
+      <td>Close other GPU processes and keep physical batch size 2,
+        accumulation 16, FP16, and gradient checkpointing enabled.</td></tr>
+    <tr><td>Model download or offline-load failure</td>
+      <td>For the first run, unset <code>HF_HUB_OFFLINE</code> and
+        <code>TRANSFORMERS_OFFLINE</code>. Confirm the pinned revision is
+        reachable, then rerun.</td></tr>
+    <tr><td><code>uv sync --frozen</code> fails</td>
+      <td>Confirm Python 3.11 is installed with <code>uv python install 3.11</code>
+        and run the command from the repository root.</td></tr>
+    <tr><td>Slow imports or training on a mounted drive</td>
+      <td>Copy the project to the machine's native Linux filesystem and rerun;
+        mounted-drive I/O can be substantially slower.</td></tr>
+  </table>
+
+  <h2>15. Related files</h2>
+  <ul>
+    <li><a href="README.md">README.md</a> - short project entry point.</li>
+    <li><a href="configs/default.json">configs/default.json</a> - experiment contract.</li>
+    <li><a href="STATUS.md">STATUS.md</a> - execution evidence.</li>
+    <li><a href="docs/data_card.md">docs/data_card.md</a> - synthetic data card.</li>
+    <li><a href="reports/metrics.md">reports/metrics.md</a> - held-out metrics.</li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,648 @@
+{
+  "ablation": {
+    "hybrid": {
+      "by_language": {
+        "en": {
+          "f1": 0.9996585282567868,
+          "fn": 2,
+          "fp": 2,
+          "precision": 0.9996585282567868,
+          "recall": 0.9996585282567868,
+          "support": 5857,
+          "tp": 5855
+        },
+        "ko": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 5857,
+          "tp": 5857
+        },
+        "mixed": {
+          "f1": 0.999487879822465,
+          "fn": 2,
+          "fp": 4,
+          "precision": 0.9993172896398703,
+          "recall": 0.9996585282567868,
+          "support": 5857,
+          "tp": 5855
+        },
+        "overall": {
+          "f1": 0.9997154564079218,
+          "fn": 4,
+          "fp": 6,
+          "precision": 0.9996585671200137,
+          "recall": 0.9997723521711912,
+          "support": 17571,
+          "tp": 17567
+        }
+      },
+      "by_type": {
+        "ADDRESS": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1905,
+          "tp": 1905
+        },
+        "CARD": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1143,
+          "tp": 1143
+        },
+        "EMAIL": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1143,
+          "tp": 1143
+        },
+        "ORG": {
+          "f1": 0.9979002624671915,
+          "fn": 4,
+          "fp": 4,
+          "precision": 0.9979002624671915,
+          "recall": 0.9979002624671915,
+          "support": 1905,
+          "tp": 1901
+        },
+        "PER": {
+          "f1": 0.9998692981309634,
+          "fn": 0,
+          "fp": 2,
+          "precision": 0.9997386304234187,
+          "recall": 1.0,
+          "support": 7650,
+          "tp": 7650
+        },
+        "PHONE": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1143,
+          "tp": 1143
+        },
+        "RRN": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2682,
+          "tp": 2682
+        }
+      },
+      "overall": {
+        "f1": 0.9997154564079218,
+        "fn": 4,
+        "fp": 6,
+        "precision": 0.9996585671200137,
+        "recall": 0.9997723521711912,
+        "support": 17571,
+        "tp": 17567
+      }
+    },
+    "rules_only": {
+      "by_language": {
+        "en": {
+          "f1": 0.5160881682290347,
+          "fn": 3820,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.3477889704626942,
+          "support": 5857,
+          "tp": 2037
+        },
+        "ko": {
+          "f1": 0.5160881682290347,
+          "fn": 3820,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.3477889704626942,
+          "support": 5857,
+          "tp": 2037
+        },
+        "mixed": {
+          "f1": 0.5160881682290347,
+          "fn": 3820,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.3477889704626942,
+          "support": 5857,
+          "tp": 2037
+        },
+        "overall": {
+          "f1": 0.5160881682290347,
+          "fn": 11460,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.3477889704626942,
+          "support": 17571,
+          "tp": 6111
+        }
+      },
+      "by_type": {
+        "ADDRESS": {
+          "f1": 0.0,
+          "fn": 1905,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1905,
+          "tp": 0
+        },
+        "CARD": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1143,
+          "tp": 1143
+        },
+        "EMAIL": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1143,
+          "tp": 1143
+        },
+        "ORG": {
+          "f1": 0.0,
+          "fn": 1905,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1905,
+          "tp": 0
+        },
+        "PER": {
+          "f1": 0.0,
+          "fn": 7650,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 7650,
+          "tp": 0
+        },
+        "PHONE": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1143,
+          "tp": 1143
+        },
+        "RRN": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2682,
+          "tp": 2682
+        }
+      },
+      "overall": {
+        "f1": 0.5160881682290347,
+        "fn": 11460,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.3477889704626942,
+        "support": 17571,
+        "tp": 6111
+      }
+    },
+    "tagger_only": {
+      "by_language": {
+        "en": {
+          "f1": 0.9779750725627454,
+          "fn": 129,
+          "fp": 129,
+          "precision": 0.9779750725627454,
+          "recall": 0.9779750725627454,
+          "support": 5857,
+          "tp": 5728
+        },
+        "ko": {
+          "f1": 0.9783165443059587,
+          "fn": 127,
+          "fp": 127,
+          "precision": 0.9783165443059587,
+          "recall": 0.9783165443059587,
+          "support": 5857,
+          "tp": 5730
+        },
+        "mixed": {
+          "f1": 0.9778081256401502,
+          "fn": 129,
+          "fp": 131,
+          "precision": 0.9776412357057518,
+          "recall": 0.9779750725627454,
+          "support": 5857,
+          "tp": 5728
+        },
+        "overall": {
+          "f1": 0.9780332346915548,
+          "fn": 385,
+          "fp": 387,
+          "precision": 0.9779775792408809,
+          "recall": 0.9780888964771498,
+          "support": 17571,
+          "tp": 17186
+        }
+      },
+      "by_type": {
+        "ADDRESS": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1905,
+          "tp": 1905
+        },
+        "CARD": {
+          "f1": 0.8,
+          "fn": 381,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "support": 1143,
+          "tp": 762
+        },
+        "EMAIL": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1143,
+          "tp": 1143
+        },
+        "ORG": {
+          "f1": 0.9979002624671915,
+          "fn": 4,
+          "fp": 4,
+          "precision": 0.9979002624671915,
+          "recall": 0.9979002624671915,
+          "support": 1905,
+          "tp": 1901
+        },
+        "PER": {
+          "f1": 0.9998692981309634,
+          "fn": 0,
+          "fp": 2,
+          "precision": 0.9997386304234187,
+          "recall": 1.0,
+          "support": 7650,
+          "tp": 7650
+        },
+        "PHONE": {
+          "f1": 0.8571428571428571,
+          "fn": 0,
+          "fp": 381,
+          "precision": 0.75,
+          "recall": 1.0,
+          "support": 1143,
+          "tp": 1143
+        },
+        "RRN": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2682,
+          "tp": 2682
+        }
+      },
+      "overall": {
+        "f1": 0.9780332346915548,
+        "fn": 385,
+        "fp": 387,
+        "precision": 0.9779775792408809,
+        "recall": 0.9780888964771498,
+        "support": 17571,
+        "tp": 17186
+      }
+    }
+  },
+  "by_language": {
+    "en": {
+      "f1": 0.9996585282567868,
+      "fn": 2,
+      "fp": 2,
+      "precision": 0.9996585282567868,
+      "recall": 0.9996585282567868,
+      "support": 5857,
+      "tp": 5855
+    },
+    "ko": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 5857,
+      "tp": 5857
+    },
+    "mixed": {
+      "f1": 0.999487879822465,
+      "fn": 2,
+      "fp": 4,
+      "precision": 0.9993172896398703,
+      "recall": 0.9996585282567868,
+      "support": 5857,
+      "tp": 5855
+    },
+    "overall": {
+      "f1": 0.9997154564079218,
+      "fn": 4,
+      "fp": 6,
+      "precision": 0.9996585671200137,
+      "recall": 0.9997723521711912,
+      "support": 17571,
+      "tp": 17567
+    }
+  },
+  "by_type": {
+    "ADDRESS": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 1905,
+      "tp": 1905
+    },
+    "CARD": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 1143,
+      "tp": 1143
+    },
+    "EMAIL": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 1143,
+      "tp": 1143
+    },
+    "ORG": {
+      "f1": 0.9979002624671915,
+      "fn": 4,
+      "fp": 4,
+      "precision": 0.9979002624671915,
+      "recall": 0.9979002624671915,
+      "support": 1905,
+      "tp": 1901
+    },
+    "PER": {
+      "f1": 0.9998692981309634,
+      "fn": 0,
+      "fp": 2,
+      "precision": 0.9997386304234187,
+      "recall": 1.0,
+      "support": 7650,
+      "tp": 7650
+    },
+    "PHONE": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 1143,
+      "tp": 1143
+    },
+    "RRN": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 2682,
+      "tp": 2682
+    }
+  },
+  "counts": {
+    "gold_entities": 17571,
+    "predicted_entities": 17573,
+    "records": 9000
+  },
+  "device": "cuda",
+  "inference_seconds": 84.47319802799029,
+  "latency_ms": {
+    "mean": 9.385910891998922,
+    "total": 84473.1980279903
+  },
+  "model": "artifacts/model",
+  "model_revision": "3f076fdb1ab68d5b2880cb87a0886f315b8146f8",
+  "overall": {
+    "f1": 0.9997154564079218,
+    "fn": 4,
+    "fp": 6,
+    "precision": 0.9996585671200137,
+    "recall": 0.9997723521711912,
+    "support": 17571,
+    "tp": 17567
+  },
+  "peak_vram_mb": 957.23974609375,
+  "redaction_examples": [
+    {
+      "id": "en-test-000001",
+      "language": "en",
+      "predictions": [],
+      "redacted_text": "Note te-00000: the meeting date is 2026-08-01.",
+      "text": "Note te-00000: the meeting date is 2026-08-01."
+    },
+    {
+      "id": "en-test-000002",
+      "language": "en",
+      "predictions": [],
+      "redacted_text": "Note te-00001: order ID is ORD-te-00001.",
+      "text": "Note te-00001: order ID is ORD-te-00001."
+    },
+    {
+      "id": "en-test-000003",
+      "language": "en",
+      "predictions": [],
+      "redacted_text": "Note te-00002: invalid RRN is 820101-3392957.",
+      "text": "Note te-00002: invalid RRN is 820101-3392957."
+    },
+    {
+      "id": "en-test-000004",
+      "language": "en",
+      "predictions": [
+        {
+          "end": 42,
+          "start": 18,
+          "text": "Heather Martin ente00003",
+          "type": "PER"
+        }
+      ],
+      "redacted_text": "Chat participant: [PER].",
+      "text": "Chat participant: Heather Martin ente00003."
+    },
+    {
+      "id": "en-test-000005",
+      "language": "en",
+      "predictions": [
+        {
+          "end": 42,
+          "start": 18,
+          "text": "Jenna Phillips ente00004",
+          "type": "PER"
+        }
+      ],
+      "redacted_text": "Chat participant: [PER].",
+      "text": "Chat participant: Jenna Phillips ente00004."
+    },
+    {
+      "id": "en-test-000006",
+      "language": "en",
+      "predictions": [
+        {
+          "end": 43,
+          "start": 18,
+          "text": "Bonnie Valencia ente00005",
+          "type": "PER"
+        }
+      ],
+      "redacted_text": "Chat participant: [PER].",
+      "text": "Chat participant: Bonnie Valencia ente00005."
+    },
+    {
+      "id": "en-test-000007",
+      "language": "en",
+      "predictions": [
+        {
+          "end": 39,
+          "start": 18,
+          "text": "Ryan Brewer ente00006",
+          "type": "PER"
+        }
+      ],
+      "redacted_text": "Chat participant: [PER].",
+      "text": "Chat participant: Ryan Brewer ente00006."
+    },
+    {
+      "id": "en-test-000008",
+      "language": "en",
+      "predictions": [
+        {
+          "end": 40,
+          "start": 18,
+          "text": "Jaime Kaiser ente00007",
+          "type": "PER"
+        }
+      ],
+      "redacted_text": "Chat participant: [PER].",
+      "text": "Chat participant: Jaime Kaiser ente00007."
+    },
+    {
+      "id": "en-test-000009",
+      "language": "en",
+      "predictions": [
+        {
+          "end": 36,
+          "start": 12,
+          "text": "Kirsten Cortez ente00008",
+          "type": "PER"
+        },
+        {
+          "end": 63,
+          "start": 49,
+          "text": "880925-1868094",
+          "type": "RRN"
+        }
+      ],
+      "redacted_text": "KYC contact [PER]; identifier [RRN].",
+      "text": "KYC contact Kirsten Cortez ente00008; identifier 880925-1868094."
+    },
+    {
+      "id": "en-test-000010",
+      "language": "en",
+      "predictions": [
+        {
+          "end": 37,
+          "start": 12,
+          "text": "Courtney Campos ente00009",
+          "type": "PER"
+        },
+        {
+          "end": 64,
+          "start": 50,
+          "text": "890925-2947280",
+          "type": "RRN"
+        }
+      ],
+      "redacted_text": "KYC contact [PER]; identifier [RRN].",
+      "text": "KYC contact Courtney Campos ente00009; identifier 890925-2947280."
+    },
+    {
+      "id": "en-test-000011",
+      "language": "en",
+      "predictions": [
+        {
+          "end": 41,
+          "start": 12,
+          "text": "Mrs. Brittney Lopez ente00010",
+          "type": "PER"
+        },
+        {
+          "end": 68,
+          "start": 54,
+          "text": "900925-3026472",
+          "type": "RRN"
+        }
+      ],
+      "redacted_text": "KYC contact [PER]; identifier [RRN].",
+      "text": "KYC contact Mrs. Brittney Lopez ente00010; identifier 900925-3026472."
+    },
+    {
+      "id": "en-test-000012",
+      "language": "en",
+      "predictions": [
+        {
+          "end": 36,
+          "start": 12,
+          "text": "Zachary Benton ente00011",
+          "type": "PER"
+        },
+        {
+          "end": 63,
+          "start": 49,
+          "text": "910925-4105668",
+          "type": "RRN"
+        }
+      ],
+      "redacted_text": "KYC contact [PER]; identifier [RRN].",
+      "text": "KYC contact Zachary Benton ente00011; identifier 910925-4105668."
+    }
+  ],
+  "split": "test",
+  "thresholds": "artifacts/thresholds.json",
+  "thresholds_sha256": "9d181723aad237404e6d4ca912925b9a841bd0ddad8370680bb4b16c4621f531"
+}

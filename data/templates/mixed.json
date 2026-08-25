@@ -1,0 +1,22 @@
+[
+  {"family":"mixed_support_ticket_v1","density":1,"pattern":"{PER}님이 support ticket을 남겼습니다."},
+  {"family":"mixed_delivery_v1","density":2,"pattern":"Please call {PER}님 and verify {RRN}."},
+  {"family":"mixed_billing_v1","density":3,"pattern":"{ORG} billing 문의가 {EMAIL}로 {ADDRESS}에서 도착했습니다."},
+  {"family":"mixed_kyc_v1","density":4,"pattern":"KYC 확인: {PER}, RRN {RRN}, card {CARD}, 전화 {PHONE}."},
+  {"family":"mixed_hr_v1","density":1,"pattern":"HR meeting 참석자는 {PER}입니다."},
+  {"family":"mixed_meeting_v1","density":2,"pattern":"{ORG}에서 {PER}님에게 contract를 보냈습니다."},
+  {"family":"mixed_crm_v1","density":3,"pattern":"CRM delivery 담당 {PER}, phone {PHONE}, 주소 {ADDRESS}."},
+  {"family":"mixed_signature_v1","density":4,"pattern":"Customer {ORG}, owner {PER}, email {EMAIL}, 전화 {PHONE}."},
+  {"family":"mixed_reservation_v1","density":1,"pattern":"Reservation contact는 {EMAIL}입니다."},
+  {"family":"mixed_refund_v1","density":2,"pattern":"{PER}님이 refund를 요청했고 card는 {CARD}입니다."},
+  {"family":"mixed_directory_v1","density":3,"pattern":"Directory에 {ORG}, {ADDRESS}, {PHONE}이 있습니다."},
+  {"family":"mixed_complaint_v1","density":4,"pattern":"Complaint from {PER}: {EMAIL}, {PHONE}, {ADDRESS}."},
+  {"family":"mixed_chat_v1","density":1,"pattern":"Billing contact는 {PER}입니다."},
+  {"family":"mixed_event_v1","density":2,"pattern":"Event registration: {PER}, {EMAIL}로 완료했습니다."},
+  {"family":"mixed_contract_v1","density":3,"pattern":"HR notes에 {ORG}, {RRN}, {PHONE}이 있습니다."},
+  {"family":"mixed_invoice_v1","density":4,"pattern":"Invoice {CARD}: {ORG}, {EMAIL}, {ADDRESS}."},
+  {"family":"mixed_free_chat_v1","density":1,"pattern":"Chat participant는 {PER}입니다."},
+  {"family":"mixed_identity_v1","density":2,"pattern":"KYC contact {PER}, identifier {RRN}을 확인하세요."},
+  {"family":"mixed_notes_v1","density":3,"pattern":"Meeting with {PER} from {ORG}, 장소는 {ADDRESS}입니다."},
+  {"family":"mixed_callback_v1","density":4,"pattern":"Support callback: {PER}, {PHONE}, {EMAIL}, {CARD}."}
+]

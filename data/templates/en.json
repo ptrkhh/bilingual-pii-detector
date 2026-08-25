@@ -1,0 +1,22 @@
+[
+  {"family":"en_support_ticket_v1","density":1,"pattern":"Support ticket owner: {PER}."},
+  {"family":"en_delivery_v1","density":2,"pattern":"Please call {PER} about {RRN}."},
+  {"family":"en_billing_v1","density":3,"pattern":"Invoice for {ORG} goes to {EMAIL} at {ADDRESS}."},
+  {"family":"en_kyc_v1","density":4,"pattern":"KYC record for {PER}: {RRN}, {PHONE}, and {CARD}."},
+  {"family":"en_hr_v1","density":1,"pattern":"Employee {PER} joined the meeting."},
+  {"family":"en_meeting_v1","density":2,"pattern":"{ORG} sent a contract to {PER}."},
+  {"family":"en_crm_v1","density":3,"pattern":"Delivery for {PER} uses {PHONE} at {ADDRESS}."},
+  {"family":"en_signature_v1","density":4,"pattern":"CRM account {ORG}, owner {PER}, email {EMAIL}, phone {PHONE}."},
+  {"family":"en_reservation_v1","density":1,"pattern":"Reservation contact: {EMAIL}."},
+  {"family":"en_refund_v1","density":2,"pattern":"Refund requested by {PER}; card {CARD}."},
+  {"family":"en_directory_v1","density":3,"pattern":"Directory lists {ORG}, {ADDRESS}, and {PHONE}."},
+  {"family":"en_complaint_v1","density":4,"pattern":"Complaint from {PER} at {EMAIL}, {PHONE}, and {ADDRESS}."},
+  {"family":"en_chat_v1","density":1,"pattern":"The billing contact is {PER}."},
+  {"family":"en_event_v1","density":2,"pattern":"Event registration: {PER}, {EMAIL}."},
+  {"family":"en_contract_v1","density":3,"pattern":"HR notes mention {ORG}, {RRN}, and {PHONE}."},
+  {"family":"en_invoice_v1","density":4,"pattern":"Invoice {CARD} for {ORG}, {EMAIL}, and {ADDRESS}."},
+  {"family":"en_free_chat_v1","density":1,"pattern":"Chat participant: {PER}."},
+  {"family":"en_identity_v1","density":2,"pattern":"KYC contact {PER}; identifier {RRN}."},
+  {"family":"en_notes_v1","density":3,"pattern":"Meeting with {PER} from {ORG} at {ADDRESS}."},
+  {"family":"en_callback_v1","density":4,"pattern":"Support callback {PER}, {PHONE}, {EMAIL}, and {CARD}."}
+]

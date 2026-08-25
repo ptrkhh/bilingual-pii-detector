@@ -1,0 +1,43 @@
+# Python environment and caches
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Model weights and checkpoints.
+# model.safetensors is 676 MB, far over GitHub's 100 MB per-file hard limit, so
+# artifacts are rebuilt rather than tracked. `bash scripts/run_all.sh`
+# regenerates everything here; the bundle SHA-256 in README.md is the check.
+artifacts/
+
+# Generated corpus.
+# Deterministic from the config seed, so it is reproduced rather than stored:
+#   uv run python -m bilingual_pii.cli generate --config configs/default.json
+# The three split SHA-256 values in docs/data_card.md verify a rebuild.
+# Remove this rule if you would rather ship the 34 MB corpus with the repo.
+data/processed/
+
+# Run logs, which are machine-specific noise. The reports that documentation
+# actually cites -- metrics.json, metrics.md, final_verify.json,
+# offline_prediction.json, data_audit.jsonl -- stay tracked.
+reports/*.log
+
+# Agent/tooling working notes -- plans, skills, and session scratch. These are
+# local workflow artefacts, not part of the project.
+docs/superpowers/
+**/superpowers/
+.superpowers/
+.claude/
+CLAUDE.md
+AGENTS.md
+
+# Editor and OS cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
