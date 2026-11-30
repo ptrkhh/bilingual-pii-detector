@@ -9,7 +9,7 @@ Detects `PER`, `RRN`, `PHONE`, `EMAIL`, `ADDRESS`, `CARD`, and `ORG`, returning
 zero-based end-exclusive Unicode code-point spans, the matched text, a
 confidence score, and a redacted string.
 
-For a complete fresh-computer walkthrough, open [`GUIDE.html`](GUIDE.html).
+Problem statement: [`PROBLEM.md`](PROBLEM.md). For a complete fresh-computer walkthrough, open [`GUIDE.html`](GUIDE.html).
 
 ## Quick start
 
